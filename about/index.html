@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>伴伴村莊</title>
+<meta name="description" content="伴伴村莊是一個讓鄰里家庭相遇、彼此陪伴的親子空間。大人有伴，孩子也有伴。">
+<meta property="og:title" content="伴伴村莊｜大人有伴，孩子也有伴">
+<meta property="og:description" content="養育一個孩子，需要一整個村莊的力量。一個讓鄰里家庭相遇、彼此陪伴的親子空間。">
+<meta property="og:image" content="images/space-overview.jpg">
+<meta name="theme-color" content="#fffaf5">
+<link rel="icon" href="favicon.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+/* Layout: 與預約系統同一套暖色卡片語言；首屏置中 logo → 大張空間照 → 手寫感的創辦人信 → 三個理念 → 薄荷色引言帶 → 空間照片 → 服務與造訪資訊 */
+:root{
+  color-scheme: light;
+  /* 色彩：直接取自預約系統 style.css，加上空間牆面的薄荷綠 */
+  --bg:#fffaf5;
+  --bg-2:#fbf3eb;
+  --ink:#5f534b;
+  --muted:#8e7e74;
+  --brand:#a86f50;
+  --heading:#9f6b4f;
+  --accent:#b97d5c;
+  --accent-hover:#a96e4e;
+  --line:#f0e3da;
+  --chip-line:#efe0d6;
+  --card:#ffffff;
+  --soft:#fff8f2;
+  --note:#fff3dd;
+  --note-line:#f3e4c1;
+  --mint:#e3f0ea;
+  --mint-ink:#4f7466;
+  --leaf:#88a94a;
+  --orange:#f2a65a;
+  --shadow:0 10px 28px rgba(130,95,70,.08);
+  /* 字型：內文與預約系統相同；創辦人的話用溫暖手寫感楷體 */
+  --font-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --font-hand:"LXGW WenKai TC","Kaiti TC","BiauKai","DFKai-SB",serif;
+  --radius-lg:28px;
+  --radius:24px;
+  --radius-sm:16px;
+  --wrap:1080px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.8;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 12% 6%,rgba(246,213,190,.42),transparent 28%),
+    radial-gradient(circle at 92% 14%,rgba(207,227,199,.40),transparent 26%),
+    radial-gradient(circle at 80% 70%,rgba(246,213,190,.22),transparent 30%),
+    linear-gradient(180deg,var(--bg) 0%,var(--bg-2) 100%);
+  background-color:var(--bg);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{margin:0;text-wrap:balance}
+p{margin:0}
+
+.wrap{
+  max-width:var(--wrap);
+  margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+section{padding-block:56px}
+@media (min-width:860px){section{padding-block:80px}}
+
+/* ---------- 按鈕與標籤（沿用預約系統） ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border:none;border-radius:15px;padding:14px 26px;
+  background:var(--accent);color:#fff;font-size:16px;font-weight:800;
+  text-decoration:none;letter-spacing:.5px;
+  box-shadow:0 8px 20px rgba(185,125,92,.24);
+  transition:background .18s,transform .18s;
+}
+.btn:hover{background:var(--accent-hover);transform:translateY(-2px)}
+.btn:focus-visible,.link:focus-visible,.nav a:focus-visible{outline:3px solid rgba(185,125,92,.45);outline-offset:3px}
+.btn.ghost{background:var(--card);color:var(--brand);border:1px solid var(--chip-line);box-shadow:none}
+.btn.ghost:hover{background:var(--soft)}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.badge{
+  padding:7px 13px;border-radius:999px;background:var(--card);
+  border:1px solid var(--chip-line);color:#927767;font-size:13px;line-height:1.4;
+}
+.todo{
+  display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;
+  border:1px dashed #d9b9a5;color:#b08670;background:var(--soft);
+}
+
+/* ---------- 頁首 ---------- */
+.topbar{padding-block:14px}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand-mini{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--brand);font-weight:900;letter-spacing:2px}
+.brand-mini img{width:40px;height:40px;border-radius:12px;background:#fff;padding:2px;box-shadow:0 4px 12px rgba(130,95,70,.10)}
+.nav{display:none;gap:22px;align-items:center;font-size:15px}
+.nav a{text-decoration:none;color:var(--muted);font-weight:500}
+.nav a:hover{color:var(--brand)}
+.nav .btn{padding:10px 18px;font-size:15px;color:#fff}
+@media (min-width:860px){.nav{display:flex}}
+
+/* ---------- 首屏 ---------- */
+.hero{padding-block:24px 56px;text-align:center}
+.hero-logo{
+  width:128px;height:128px;margin:0 auto;object-fit:contain;
+  border-radius:var(--radius-lg);background:#fff;padding:8px;box-shadow:var(--shadow);
+}
+.hero h1{margin-top:14px;color:var(--brand);font-size:clamp(32px,6vw,44px);font-weight:900;letter-spacing:6px}
+.hero .lead{margin-top:6px;color:var(--muted);font-size:clamp(16px,2.4vw,18px)}
+.hero .motto{
+  margin:22px auto 0;max-width:22em;
+  font-family:var(--font-hand);font-weight:700;color:var(--heading);
+  font-size:clamp(22px,4.4vw,32px);line-height:1.5;
+}
+.hero .badges{justify-content:center;margin-top:20px}
+.hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.hero-photo{position:relative;margin:40px 0 0}
+.hero-photo .frame{border-radius:var(--radius-lg);overflow:hidden;box-shadow:0 18px 40px rgba(130,95,70,.14);transform:translateZ(0)}
+.hero-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 72%}
+@media (min-width:700px){.hero-photo img{aspect-ratio:16/8}}
+.hero-photo figcaption{
+  position:absolute;left:16px;bottom:-18px;
+  background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:9px 16px;font-size:14px;color:var(--ink);box-shadow:var(--shadow);
+  max-width:calc(100% - 32px);text-align:left;
+}
+@media (min-width:700px){.hero-photo figcaption{left:28px}}
+
+/* 首屏載入動畫：從可見狀態輕輕浮起 */
+@media (prefers-reduced-motion:no-preference){
+  .rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+  .rise.d1{animation-delay:.08s}.rise.d2{animation-delay:.16s}.rise.d3{animation-delay:.24s}.rise.d4{animation-delay:.34s}
+  @keyframes rise{from{transform:translateY(14px);opacity:.35}to{transform:none;opacity:1}}
+  .hero-logo{animation:sway 5s ease-in-out 1s infinite}
+  @keyframes sway{0%,100%{transform:rotate(0)}50%{transform:rotate(-2.5deg)}}
+}
+
+/* ---------- 區塊標題 ---------- */
+.sec-head{display:grid;gap:8px;margin-bottom:28px}
+.sec-head.center{text-align:center;justify-items:center}
+.kicker{font-size:14px;font-weight:700;color:var(--leaf);letter-spacing:1px}
+.sec-head h2{font-size:clamp(24px,4vw,32px);font-weight:900;color:var(--heading);letter-spacing:1px}
+.sec-head p{color:var(--muted);max-width:34em}
+
+/* ---------- 創辦人的話 ---------- */
+.story-grid{display:grid;gap:24px;align-items:start}
+@media (min-width:860px){.story-grid{grid-template-columns:5fr 7fr;gap:40px}}
+.story-photo{position:relative}
+.story-photo img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--radius-lg);box-shadow:var(--shadow)}
+@media (max-width:859px){.story-photo img{aspect-ratio:4/3;object-position:50% 40%}}
+.story-photo figcaption{margin-top:12px;font-size:14px;color:var(--muted);text-align:center}
+.letter{
+  min-width:0;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:28px 24px;box-shadow:var(--shadow);
+  font-family:var(--font-hand);font-size:clamp(17px,2.2vw,19px);line-height:2.05;color:#5a4d44;
+  background-image:repeating-linear-gradient(180deg,transparent 0,transparent calc(2.05em - 1px),#f6ece4 calc(2.05em - 1px),#f6ece4 2.05em);
+  background-position:0 26px;
+}
+@media (min-width:860px){.letter{padding:40px 44px}}
+.letter p+p{margin-top:1.05em}
+.letter .answer{
+  font-size:1.5em;font-weight:700;color:var(--brand);line-height:1.6;
+}
+.letter .answer span{background:linear-gradient(transparent 58%,#ffe2c4 58%)}
+.letter mark{background:linear-gradient(transparent 60%,#e6f0d2 60%);color:inherit}
+.sign{margin-top:22px;text-align:right;color:var(--muted);font-size:.92em}
+
+/* ---------- 三個理念 ---------- */
+.values{display:grid;gap:16px}
+@media (min-width:760px){.values{grid-template-columns:repeat(3,1fr);gap:20px}}
+.value{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:26px 24px;box-shadow:var(--shadow);transition:transform .2s;
+}
+.value:hover{transform:translateY(-3px)}
+.value .ico{
+  width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;
+  background:var(--soft);border:1px solid var(--line);
+}
+.value:nth-child(2) .ico{background:var(--mint);border-color:#d3e6dc}
+.value:nth-child(3) .ico{background:#f2f6e6;border-color:#e2ead0}
+.value h3{margin-top:16px;font-size:19px;font-weight:900;color:var(--heading)}
+.value p{margin-top:8px;color:var(--ink);font-size:15px}
+
+/* ---------- 薄荷色引言帶 ---------- */
+.quote-band{padding-block:8px}
+.quote{
+  position:relative;overflow:hidden;
+  background:var(--mint);border-radius:var(--radius-lg);
+  padding:48px 24px;text-align:center;
+}
+.quote::before,.quote::after{
+  content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.45);
+}
+.quote::before{width:180px;height:180px;left:-60px;top:-70px}
+.quote::after{width:240px;height:240px;right:-90px;bottom:-120px}
+.quote blockquote{
+  position:relative;margin:0;font-family:var(--font-hand);font-weight:700;
+  font-size:clamp(24px,4.6vw,38px);line-height:1.5;color:var(--mint-ink);
+}
+.quote p{position:relative;margin-top:14px;color:#6a8a7d;font-size:15px}
+
+/* ---------- 空間照片 ---------- */
+.gallery{
+  display:grid;gap:14px;
+  grid-auto-flow:column;grid-auto-columns:82%;
+  overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;
+  scrollbar-width:thin;
+}
+.gallery figure{margin:0;scroll-snap-align:start;min-width:0}
+.gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius)}
+.gallery figcaption{padding:12px 4px 0}
+.gallery strong{display:block;color:var(--heading);font-size:17px}
+.gallery span{display:block;color:var(--muted);font-size:14px;line-height:1.7}
+.swipe-hint{margin-top:6px;font-size:13px;color:var(--muted);text-align:right}
+@media (min-width:760px){
+  .gallery{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);gap:28px 20px;overflow:visible}
+  .gallery figure:first-child{grid-column:1/-1}
+  .gallery figure:first-child img{aspect-ratio:21/9;object-position:50% 70%}
+  .swipe-hint{display:none}
+}
+
+/* ---------- 來村莊做什麼 ---------- */
+.reasons{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:34px}
+.reason{
+  display:flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;
+  background:var(--card);border:1px solid var(--line);font-weight:500;font-size:15px;
+}
+.services{display:grid;gap:18px}
+@media (min-width:760px){.services{grid-template-columns:1fr 1fr;gap:22px}}
+.service{
+  display:flex;flex-direction:column;gap:14px;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:28px 24px;box-shadow:var(--shadow);
+}
+.service h3{font-size:21px;font-weight:900;color:var(--heading)}
+.service .price{font-size:30px;font-weight:900;color:var(--brand);line-height:1.2}
+.service .price small{font-size:15px;font-weight:700;color:var(--muted);margin-left:4px}
+.service ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:15px}
+.service li{display:flex;gap:10px}
+.service li::before{content:"";flex:0 0 7px;height:7px;margin-top:.75em;border-radius:50%;background:#e2bfa8}
+.service .btn{margin-top:auto;align-self:stretch}
+.notice{
+  background:var(--note);border:1px solid var(--note-line);border-radius:15px;
+  padding:13px 16px;font-size:14px;line-height:1.7;
+}
+
+/* ---------- 造訪資訊 ---------- */
+.visit{
+  display:grid;gap:22px;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);
+  padding:28px 24px;box-shadow:var(--shadow);
+}
+@media (min-width:860px){.visit{grid-template-columns:1.1fr .9fr;padding:40px;gap:40px;align-items:center}}
+.info{margin:0;display:grid;gap:0}
+.info div{display:grid;grid-template-columns:5.5em 1fr;gap:12px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.info div:last-child{border-bottom:none}
+.info dt{font-weight:700;color:var(--heading)}
+.info dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.visit-cta{
+  text-align:center;background:var(--soft);border:1px solid var(--line);
+  border-radius:var(--radius);padding:30px 22px;display:grid;gap:16px;justify-items:center;
+}
+.visit-cta img{width:84px;height:84px;border-radius:22px;background:#fff;padding:4px;box-shadow:var(--shadow)}
+.visit-cta p{font-family:var(--font-hand);font-size:21px;font-weight:700;color:var(--heading);line-height:1.6}
+
+/* ---------- 頁尾 ---------- */
+footer{padding-block:40px 48px;text-align:center;color:var(--muted);font-size:14px}
+footer .brand-mini{justify-content:center;font-size:18px}
+footer p{margin-top:8px}
+
+/* ---------- 手機底部預約列 ---------- */
+.mobile-cta{
+  position:fixed;left:0;right:0;bottom:0;z-index:20;
+  padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
+  background:rgba(255,250,245,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-top:1px solid var(--line);
+  display:flex;gap:10px;align-items:center;
+}
+.mobile-cta .btn{flex:1;padding:13px 16px}
+.mobile-cta .note{font-size:12px;color:var(--muted);line-height:1.4;flex:0 0 auto}
+body{padding-bottom:84px}
+@media (min-width:860px){.mobile-cta{display:none}body{padding-bottom:0}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand-mini" href="#top" aria-label="伴伴村莊 回到頂端"><img src="images/logo.jpg" alt="">伴伴村莊</a>
+    <nav class="nav" aria-label="主選單">
+      <a href="#story">伴伴的初衷</a>
+      <a href="#space">走進村莊</a>
+      <a href="#services">入村方式</a>
+      <a href="#visit">造訪資訊</a>
+      <a class="btn" href="../">立即預約</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- 首屏 -->
+  <section class="hero">
+    <div class="floaters" aria-hidden="true">
+      <svg class="fl f1" viewBox="0 0 40 40"><path d="M20 4C9 10 6 22 10 36c14-3 22-14 10-32z" fill="#bcd48a"/><path d="M20 8c-2 10-5 18-10 28" stroke="#93b05a" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      <svg class="fl f2" viewBox="0 0 64 40"><g fill="#fff" stroke="#efe0d6" stroke-width="1.5"><circle cx="20" cy="24" r="12"/><circle cx="34" cy="18" r="14"/><circle cx="48" cy="25" r="11"/><rect x="18" y="24" width="32" height="12" rx="6" stroke="none"/></g></svg>
+      <svg class="fl f3" viewBox="0 0 40 40"><path d="M20 34S5 25 5 15a8 8 0 0 1 15-4 8 8 0 0 1 15 4c0 10-15 19-15 19z" fill="#f6c3b2"/></svg>
+      <svg class="fl f4" viewBox="0 0 40 40"><circle cx="20" cy="20" r="9" fill="#f8c98e"/><g stroke="#f8c98e" stroke-width="3" stroke-linecap="round"><path d="M20 3v5M20 32v5M3 20h5M32 20h5M8 8l3.5 3.5M28.5 28.5 32 32M8 32l3.5-3.5M28.5 11.5 32 8"/></g></svg>
+      <svg class="fl f5" viewBox="0 0 40 40"><path d="M20 4C9 10 6 22 10 36c14-3 22-14 10-32z" fill="#f2c89a"/><path d="M20 8c-2 10-5 18-10 28" stroke="#d9a56f" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      <svg class="fl f6" viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="#d7ebe2"/></svg>
+      <svg class="fl f7" viewBox="0 0 40 40"><path d="M20 4l4.5 10 11 1-8.3 7.4 2.5 10.8L20 27.5 10.3 33.2l2.5-10.8L4.5 15l11-1z" fill="#f9dc9a"/></svg>
+    </div>
+    <div class="wrap">
+      <img class="hero-logo rise" src="images/logo.jpg" alt="伴伴村莊 Logo" width="128" height="128">
+      <h1 class="rise d1">伴伴村莊</h1>
+      <p class="lead rise d1">大人有伴，孩子也有伴。</p>
+      <p class="motto rise d2">養育一個孩子，<br>需要一整個村莊的力量。</p>
+      <div class="badges rise d3">
+        <span class="badge">🌿 鄰里親子共享空間</span>
+        <span class="badge">週三、週日公休</span>
+      </div>
+      <div class="hero-actions rise d3">
+        <a class="btn" href="../">預約入村</a>
+        <a class="btn ghost" href="#story">認識伴伴</a>
+      </div>
+      <figure class="hero-photo rise d4">
+        <div class="frame"><img src="images/space-overview.webp" alt="伴伴村莊的遊戲空間：薄荷綠牆面、木頭教具櫃、軟墊爬行區、粉色地墊與大人的小茶几" width="1448" height="1086" fetchpriority="high"></div>
+        <figcaption>🏠 一個讓鄰里家庭相遇、彼此陪伴的地方</figcaption>
+      </figure>
+    </div>
+  </section>
+
+
+  <!-- 創辦人的話 -->
+  <section id="story">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">🌱 伴伴的初衷</span>
+        <h2>寫給每一位正在帶孩子的你</h2>
+      </div>
+      <div class="story-grid">
+        <figure class="story-photo" style="margin:0">
+          <img src="images/tea-corner.webp" alt="木頭小茶几旁擺著燈芯絨圓坐墊和企鵝玩偶" width="1087" height="1447" loading="lazy">
+          <figcaption>孩子玩的時候，大人也有一個位子坐下來聊聊天</figcaption>
+        </figure>
+        <article class="letter">
+          <p>我是幼教老師，也是育有一兒的媽媽。曾經因為自己的幼教背景，對育兒生活充滿信心。</p>
+          <p>但全職媽媽的日子，仍然和所有家長一樣：焦頭爛額、身心俱疲，還伴隨著和原來生活脫節的孤獨感。</p>
+          <p>等孩子長大一點上幼兒園後，回頭看那段照顧嬰兒的自己。那時候的我，要怎麼樣才能過得更快樂？更能享受當媽媽的樂趣？而現在的我，又需要什麼？</p>
+          <p class="answer">答案是<span>「陪伴」</span>。</p>
+          <p>育兒像是帶著孩子一起前進的馬拉松，漫長的過程難免很累、很孤單。但<mark>如果有一群人一起跑，相信會更有動力，也更有趣。</mark></p>
+          <p>特別是鄰近的鄰居們。希望伴伴是個溫馨的據點，讓不同的家庭能相互認識，進而彼此支持陪伴。孩子們也不只是在公園裡萍水相逢，而是有個地方，能延續美好的相遇。</p>
+          <p class="sign">伴伴村莊創辦人</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 三個理念 -->
+  <section aria-labelledby="values-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head center">
+        <span class="kicker">🤝 伴伴相信的事</span>
+        <h2 id="values-title">育兒這條路，不必一個人走</h2>
+      </div>
+      <div class="values">
+        <div class="value">
+          <div class="ico" aria-hidden="true">🏃‍♀️</div>
+          <h3>有人陪著一起跑</h3>
+          <p>累的時候有人懂，開心的時候有人分享。一起跑的馬拉松，比一個人撐著輕鬆得多。</p>
+        </div>
+        <div class="value">
+          <div class="ico" aria-hidden="true">🏡</div>
+          <h3>鄰里的溫馨據點</h3>
+          <p>住在附近的家庭在這裡認識彼此，從點頭之交，慢慢變成可以互相照應的鄰居。</p>
+        </div>
+        <div class="value">
+          <div class="ico" aria-hidden="true">🌱</div>
+          <h3>延續每一次相遇</h3>
+          <p>孩子在公園遇見的玩伴，可以約在村莊再見面。好的相遇，值得有個地方延續下去。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="quote-band">
+    <div class="wrap">
+      <div class="quote">
+        <blockquote>「大人有伴，孩子也有伴。」</blockquote>
+        <p>這裡不只是遊戲室，是一群家庭一起長大的村莊。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 空間 -->
+  <section id="space">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">🧸 走進村莊</span>
+        <h2>為孩子準備的每一個角落</h2>
+        <p>由幼教老師親自規劃，木頭教具、繪本、感官素材和軟墊地板，讓寶寶安心探索，大人也能放鬆陪玩。</p>
+      </div>
+      <div class="gallery" tabindex="0" aria-label="空間照片，可左右滑動">
+        <figure>
+          <img src="images/reading-nook.webp" alt="繪本展示架旁的薄荷綠雲朵軟墊角落，放著兩個花朵坐墊" width="1447" height="1087" loading="lazy">
+          <figcaption><strong>📚 雲朵繪本角</strong><span>窩進雲朵軟墊裡，挑一本喜歡的繪本，一起讀故事。</span></figcaption>
+        </figure>
+        <figure>
+          <img src="images/sensory-table.webp" alt="木頭遊戲桌上的動力沙、黃色黏土與木頭壓印章" width="1373" height="1145" loading="lazy">
+          <figcaption><strong>🖐️ 感官遊戲桌</strong><span>動力沙、黏土和木頭印章，讓小手盡情捏、壓、挖。</span></figcaption>
+        </figure>
+        <figure>
+          <img src="images/blocks-corner.webp" alt="木頭遊戲桌上用大顆積木搭成的火箭與滑道" width="1447" height="1087" loading="lazy">
+          <figcaption><strong>🧱 積木建構角</strong><span>大顆積木和軌道，一起蓋出想像中的城市與火箭。</span></figcaption>
+        </figure>
+        <figure>
+          <img src="images/play-shelves.webp" alt="米色軟墊地板與擺放木頭教具的開放式矮櫃" width="1448" height="1086" loading="lazy">
+          <figcaption><strong>🍼 安心爬爬區</strong><span>大片軟墊加上開放式教具櫃，寶寶可以放心爬、慢慢玩。</span></figcaption>
+        </figure>
+      </div>
+      <p class="swipe-hint" aria-hidden="true">左右滑動看更多 →</p>
+    </div>
+  </section>
+
+  <!-- 服務 -->
+  <section id="services" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head center">
+        <span class="kicker">☕ 入村方式</span>
+        <h2>這次想來村莊做什麼呢？</h2>
+      </div>
+      <div class="reasons">
+        <span class="reason">👋 認識新朋友</span>
+        <span class="reason">🫖 有點喘息時間</span>
+        <span class="reason">🧩 和孩子好好共玩</span>
+        <span class="reason">💬 教養資訊的諮詢</span>
+      </div>
+      <div class="services">
+        <article class="service">
+          <h3>🌿 一般入村</h3>
+          <p class="price">NT$300<small>1 大 1 小</small></p>
+          <ul>
+            <li>每增加 1 位大人或小孩 +NT$100</li>
+            <li>每個時段最多 4 位幼兒，空間不擁擠</li>
+            <li>線上選好日期與時段，就能直接入村</li>
+          </ul>
+          <a class="btn" href="../">預約一般入村</a>
+        </article>
+        <article class="service">
+          <h3>🎨 才藝課程</h3>
+          <p class="price">依課程公告</p>
+          <ul>
+            <li>不定期開設親子才藝課程，日期與名額於預約系統公告</li>
+            <li>費用依報名幼兒人數計算</li>
+            <li>陪同大人不另收費</li>
+          </ul>
+          <a class="btn" href="../">查看本期課程</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 造訪資訊 -->
+  <section id="visit" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head center">
+        <span class="kicker">📍 造訪資訊</span>
+        <h2>歡迎來村莊坐坐</h2>
+      </div>
+      <div class="visit">
+        <dl class="info">
+          <div><dt>公休日</dt><dd>每週三、週日固定公休，其他時間不定期店休，記得先預約喲</dd></div>
+          <div><dt>開放時段</dt><dd>依預約系統公告，額滿或課程時段無法預約</dd></div>
+          <div><dt>地址</dt><dd>243新北市泰山區信華五街116號<br><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=243%E6%96%B0%E5%8C%97%E5%B8%82%E6%B3%B0%E5%B1%B1%E5%8D%80%E4%BF%A1%E8%8F%AF%E4%BA%94%E8%A1%97116%E8%99%9F" target="_blank" rel="noopener">📍 在 Google 地圖開啟</a></dd></div>
+          <div><dt>聯絡我們</dt><dd>官方 LINE：歡迎加入好友，有任何問題都可以直接詢問<br><a class="link" href="https://lin.ee/rfUz8tb" target="_blank" rel="noopener">💬 加入官方 LINE</a></dd></div>
+        </dl>
+        <div class="visit-side">
+          <div class="visit-cta">
+            <p>選一個舒服的時間，<br>一起來村莊坐坐吧。</p>
+            <a class="btn" href="../">前往預約系統</a>
+          </div>
+          <div class="line-card">
+            <img src="images/line-qr.png" alt="伴伴村莊官方 LINE QR Code" width="120" height="120" loading="lazy">
+            <div class="line-text">
+              <strong>加入伴伴村莊官方 LINE</strong>
+              <span>用手機掃描 QR Code，或直接點下方按鈕加入好友。</span>
+              <a class="btn line" href="https://lin.ee/rfUz8tb" target="_blank" rel="noopener">加入好友</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand-mini" href="#top"><img src="images/logo.jpg" alt="">伴伴村莊</a>
+    <p>大人有伴，孩子也有伴。</p>
+    <p>243新北市泰山區信華五街116號｜<a class="link" href="https://lin.ee/rfUz8tb" target="_blank" rel="noopener">官方 LINE</a></p>
+    <p>© 2026 伴伴村莊</p>
+  </div>
+</footer>
+
+<div class="mobile-cta">
+  <span class="note">週三、週日<br>公休</span>
+  <a class="btn" href="../">立即預約</a>
+</div>
+</body>
+</html>

@@ -27,3 +27,11 @@
 .link-btn{background:none;box-shadow:none;color:#a86f50;text-decoration:underline;padding:8px;width:auto;font-size:14px}
 .link-btn:hover{background:none}
 .slot.closed{background:#efe9e5;color:#a59c96;cursor:not-allowed}
+
+/* ===== v4 入村注意事項 ===== */
+.rules-card{background:#fff8ef;border-color:#f3e4c1}
+.rules-card .section-title{margin-bottom:12px}
+.rules{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rules li{display:flex;gap:10px;align-items:flex-start;line-height:1.7;font-size:15px}
+.rules li>span{flex:0 0 auto;font-size:18px;line-height:1.5}
+.rules a{color:#a86f50;font-weight:700}

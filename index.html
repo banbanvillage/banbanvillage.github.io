@@ -15,9 +15,18 @@
     <div class="subtitle">大人有伴，孩子也有伴。<br>選一個舒服的時間，一起來村莊坐坐吧。</div>
     <div class="badges">
       <span class="badge" id="badgeCapacity">每時段最多 4 位幼兒</span>
-      <span class="badge">週三、週日公休</span>
+      <span class="badge">週三、週日固定公休</span>
       <span class="badge">1 大 1 小 NT$300</span>
     </div>
+  </div>
+
+  <div class="card rules-card">
+    <div class="section-title">📌 入村前小提醒</div>
+    <ul class="rules">
+      <li><span>🧦</span><div>大人請記得<strong>穿著襪子</strong>入村喔！</div></li>
+      <li><span>🏠</span><div>每週三、週日固定公休，其他時間不定期店休，<strong>記得先行預約</strong>喲！</div></li>
+      <li><span>🎉</span><div>如需包場，請<a href="https://lin.ee/rfUz8tb" target="_blank" rel="noopener">私訊官方 LINE</a> 詢問。</div></li>
+    </ul>
   </div>
 
   <div id="bookingArea">
@@ -29,7 +38,7 @@
     <!-- 一般預約：日期與時段 -->
     <div class="card" id="generalPick">
       <div class="section-title">🌿 選擇日期與時段</div>
-      <div class="notice" id="generalNotice">每個時段最多開放 <strong>4 位幼兒</strong>（依報名幼兒人數計算）。<br>額滿或安排才藝課程的時段不能選，週三、週日為公休日。</div>
+      <div class="notice" id="generalNotice">每個時段最多開放 <strong>4 位幼兒</strong>（依報名幼兒人數計算）。<br>額滿或安排才藝課程的時段不能選；週三、週日固定公休，其他時間不定期店休。</div>
       <div class="field">
         <label>預約日期 <span class="required">*</span></label>
         <input type="date" id="bookingDate" onchange="loadAvailability()">
@@ -94,6 +103,7 @@
     <h2 style="color:#a96e4e" id="successTitle">預約成功！</h2>
     <p>我們已經收到你的預約，<br>預約確認信也已寄到你的 Email。</p>
     <div id="successInfo" class="notice"></div>
+    <p style="font-size:14px;color:#887970">🧦 提醒：入村時大人請記得穿著襪子喔！</p>
     <p style="font-size:14px;color:#887970">確認信中會有「查看／管理我的預約」，可查看內容並選擇保留或取消；預約開始前約 24 小時也會再寄提醒。</p>
     <button type="button" class="secondary-btn" onclick="location.reload()">再預約一筆</button>
   </div>
@@ -130,7 +140,7 @@ function applyConfig() {
   var unit = CFG.capacityUnit === 'child' ? '位幼兒' : '組';
   document.getElementById('badgeCapacity').innerText = '每時段最多 ' + CFG.maxBookings + ' ' + unit;
   document.getElementById('generalNotice').innerHTML =
-    '每個時段最多開放 <strong>' + CFG.maxBookings + (CFG.capacityUnit === 'child' ? ' 位幼兒</strong>（依報名幼兒人數計算）' : ' 組親子</strong>') + '。<br>額滿或安排才藝課程的時段不能選，週三、週日為公休日。';
+    '每個時段最多開放 <strong>' + CFG.maxBookings + (CFG.capacityUnit === 'child' ? ' 位幼兒</strong>（依報名幼兒人數計算）' : ' 組親子</strong>') + '。<br>額滿或安排才藝課程的時段不能選；週三、週日固定公休，其他時間不定期店休。';
   updatePrice();
 }
 

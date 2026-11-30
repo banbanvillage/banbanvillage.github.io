@@ -172,7 +172,7 @@ section{padding-block:56px}
 .letter .answer{
   font-size:1.5em;font-weight:700;color:var(--brand);line-height:1.6;
 }
-.letter .answer span{background:linear-gradient(transparent 58%,#ffe2c4 58%)}
+.letter .answer span{background-image:linear-gradient(#ffe2c4,#ffe2c4);background-repeat:no-repeat;background-position:0 88%;background-size:100% 42%}
 .letter mark{background:linear-gradient(transparent 60%,#e6f0d2 60%);color:inherit}
 .sign{margin-top:22px;text-align:right;color:var(--muted);font-size:.92em}
 
@@ -183,7 +183,7 @@ section{padding-block:56px}
   background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
   padding:26px 24px;box-shadow:var(--shadow);transition:transform .2s;
 }
-.value:hover{transform:translateY(-3px)}
+.value:hover{transform:translateY(-5px) rotate(-.6deg)}
 .value .ico{
   width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;
   background:var(--soft);border:1px solid var(--line);
@@ -292,6 +292,101 @@ footer p{margin-top:8px}
 .mobile-cta .note{font-size:12px;color:var(--muted);line-height:1.4;flex:0 0 auto}
 body{padding-bottom:84px}
 @media (min-width:860px){.mobile-cta{display:none}body{padding-bottom:0}}
+
+/* 造訪資訊右側：預約＋LINE */
+.visit-side{display:grid;gap:16px;min-width:0}
+.visit-cta{padding:26px 22px}
+.link{color:var(--brand);font-weight:700;text-decoration:none;border-bottom:1.5px solid #e8c9b5}
+.link:hover{color:var(--accent-hover);border-color:var(--accent)}
+.line-card{
+  display:flex;gap:16px;align-items:center;
+  background:#f1faf3;border:1px solid #cfe9d6;border-radius:var(--radius);padding:18px;
+}
+.line-card img{width:112px;height:112px;flex:0 0 112px;background:#fff;border-radius:14px;padding:6px;border:1px solid #dcefe1}
+.line-text{display:grid;gap:6px;min-width:0}
+.line-text strong{color:#2f7a45;font-size:16px}
+.line-text span{color:var(--muted);font-size:13px;line-height:1.6}
+.btn.line{background:#06c755;box-shadow:0 8px 18px rgba(6,199,85,.22);padding:10px 18px;font-size:15px;justify-self:start}
+.btn.line:hover{background:#05b04b}
+@media (max-width:420px){.line-card img{width:92px;height:92px;flex-basis:92px}}
+footer .link{color:var(--muted);font-weight:500}
+
+/* =========================================================
+   動態感：漂浮小物、跑馬燈、捲動浮現、滑過的小互動
+   ========================================================= */
+main{overflow-x:clip}
+.hero{position:relative}
+.floaters{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.hero .wrap{position:relative;z-index:1}
+.fl{position:absolute;display:block}
+.f1{width:40px;left:7%;top:70px}
+.f2{width:92px;right:5%;top:40px}
+.f3{width:30px;left:17%;top:300px}
+.f4{width:48px;right:15%;top:250px}
+.f5{width:30px;right:24%;top:110px}
+.f6{width:74px;left:3%;top:420px}
+.f7{width:28px;right:6%;top:440px}
+@media (max-width:640px){
+  .f1{width:30px;left:4%;top:40px}.f2{width:66px;right:-6px;top:24px}
+  .f3{width:22px;left:8%;top:250px}.f4{width:34px;right:6%;top:200px}
+  .f5{display:none}.f6{width:52px;left:-14px;top:390px}.f7{width:22px;right:4%;top:420px}
+}
+
+
+/* 圖片與元件的滑過互動 */
+.gallery img{transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+.gallery figure:hover img{transform:scale(1.02) rotate(-.8deg);box-shadow:0 16px 30px rgba(130,95,70,.16)}
+.gallery figure:nth-child(even):hover img{transform:scale(1.02) rotate(.8deg)}
+.value{transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s}
+.value:hover{box-shadow:0 16px 34px rgba(130,95,70,.13)}
+.reason{transition:transform .2s,background .2s}
+.reason:hover{background:var(--soft)}
+.btn:active{transform:scale(.97)}
+
+@media (prefers-reduced-motion:no-preference){
+  .fl{animation:bob 7s ease-in-out infinite}
+  .f1{animation-duration:6.5s}
+  .f2{animation:drift 11s ease-in-out infinite}
+  .f3{animation-duration:5.5s;animation-delay:-2s}
+  .f4{animation:spin 24s linear infinite}
+  .f5{animation-duration:8s;animation-delay:-4s}
+  .f6{animation:breathe 8s ease-in-out infinite}
+  .f7{animation:twinkle 3.6s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-14px) rotate(10deg)}}
+  @keyframes drift{0%,100%{transform:translateX(0)}50%{transform:translateX(-22px)}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+  @keyframes twinkle{0%,100%{transform:scale(1) rotate(0);opacity:1}50%{transform:scale(.7) rotate(25deg);opacity:.6}}
+
+  .hero-photo img{animation:settle 2.4s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes settle{from{transform:scale(1.08)}to{transform:scale(1)}}
+
+
+  .reason{animation:float-chip 4.5s ease-in-out infinite}
+  .reason:nth-child(2){animation-delay:-1.1s}
+  .reason:nth-child(3){animation-delay:-2.2s}
+  .reason:nth-child(4){animation-delay:-3.3s}
+  @keyframes float-chip{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+
+  .value:hover .ico{animation:wiggle .6s ease-in-out}
+  @keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg) scale(1.08)}75%{transform:rotate(10deg) scale(1.08)}}
+
+  .quote::before{animation:breathe 9s ease-in-out infinite}
+  .quote::after{animation:breathe 11s ease-in-out -3s infinite}
+
+  .mobile-cta .btn{animation:pulse 2.8s ease-out infinite}
+  @keyframes pulse{0%{box-shadow:0 8px 20px rgba(185,125,92,.24),0 0 0 0 rgba(185,125,92,.38)}70%,100%{box-shadow:0 8px 20px rgba(185,125,92,.24),0 0 0 12px rgba(185,125,92,0)}}
+
+  /* 捲動浮現：只在支援捲動時間軸的瀏覽器啟用，其他瀏覽器直接完整顯示 */
+  @supports (animation-timeline:view()){
+    .reveal{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% entry 75%}
+    .values .reveal:nth-child(2),.gallery .reveal:nth-child(3),.services .reveal:nth-child(2){animation-range:entry 12% entry 90%}
+    .values .reveal:nth-child(3),.gallery .reveal:nth-child(4){animation-range:entry 24% cover 30%}
+    @keyframes reveal{from{opacity:0;translate:0 44px;scale:.96}to{opacity:1;translate:0 0;scale:1}}
+    .letter .answer span{background-size:0% 42%;animation:draw linear both;animation-timeline:view();animation-range:entry 60% cover 40%}
+    @keyframes draw{to{background-size:100% 42%}}
+  }
+}
 </style>
 </head>
 <body>
@@ -345,16 +440,16 @@ body{padding-bottom:84px}
   <!-- 創辦人的話 -->
   <section id="story">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="reveal sec-head">
         <span class="kicker">🌱 伴伴的初衷</span>
         <h2>寫給每一位正在帶孩子的你</h2>
       </div>
       <div class="story-grid">
-        <figure class="story-photo" style="margin:0">
+        <figure class="story-photo reveal" style="margin:0">
           <img src="images/tea-corner.webp" alt="木頭小茶几旁擺著燈芯絨圓坐墊和企鵝玩偶" width="1087" height="1447" loading="lazy">
           <figcaption>孩子玩的時候，大人也有一個位子坐下來聊聊天</figcaption>
         </figure>
-        <article class="letter">
+        <article class="letter reveal">
           <p>我是幼教老師，也是育有一兒的媽媽。曾經因為自己的幼教背景，對育兒生活充滿信心。</p>
           <p>但全職媽媽的日子，仍然和所有家長一樣：焦頭爛額、身心俱疲，還伴隨著和原來生活脫節的孤獨感。</p>
           <p>等孩子長大一點上幼兒園後，回頭看那段照顧嬰兒的自己。那時候的我，要怎麼樣才能過得更快樂？更能享受當媽媽的樂趣？而現在的我，又需要什麼？</p>
@@ -370,22 +465,22 @@ body{padding-bottom:84px}
   <!-- 三個理念 -->
   <section aria-labelledby="values-title" style="padding-top:0">
     <div class="wrap">
-      <div class="sec-head center">
+      <div class="reveal sec-head center">
         <span class="kicker">🤝 伴伴相信的事</span>
         <h2 id="values-title">育兒這條路，不必一個人走</h2>
       </div>
       <div class="values">
-        <div class="value">
+        <div class="value reveal">
           <div class="ico" aria-hidden="true">🏃‍♀️</div>
           <h3>有人陪著一起跑</h3>
           <p>累的時候有人懂，開心的時候有人分享。一起跑的馬拉松，比一個人撐著輕鬆得多。</p>
         </div>
-        <div class="value">
+        <div class="value reveal">
           <div class="ico" aria-hidden="true">🏡</div>
           <h3>鄰里的溫馨據點</h3>
           <p>住在附近的家庭在這裡認識彼此，從點頭之交，慢慢變成可以互相照應的鄰居。</p>
         </div>
-        <div class="value">
+        <div class="value reveal">
           <div class="ico" aria-hidden="true">🌱</div>
           <h3>延續每一次相遇</h3>
           <p>孩子在公園遇見的玩伴，可以約在村莊再見面。好的相遇，值得有個地方延續下去。</p>
@@ -396,7 +491,7 @@ body{padding-bottom:84px}
 
   <div class="quote-band">
     <div class="wrap">
-      <div class="quote">
+      <div class="quote reveal">
         <blockquote>「大人有伴，孩子也有伴。」</blockquote>
         <p>這裡不只是遊戲室，是一群家庭一起長大的村莊。</p>
       </div>
@@ -406,25 +501,25 @@ body{padding-bottom:84px}
   <!-- 空間 -->
   <section id="space">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="reveal sec-head">
         <span class="kicker">🧸 走進村莊</span>
         <h2>為孩子準備的每一個角落</h2>
         <p>由幼教老師親自規劃，木頭教具、繪本、感官素材和軟墊地板，讓寶寶安心探索，大人也能放鬆陪玩。</p>
       </div>
       <div class="gallery" tabindex="0" aria-label="空間照片，可左右滑動">
-        <figure>
+        <figure class="reveal">
           <img src="images/reading-nook.webp" alt="繪本展示架旁的薄荷綠雲朵軟墊角落，放著兩個花朵坐墊" width="1447" height="1087" loading="lazy">
           <figcaption><strong>📚 雲朵繪本角</strong><span>窩進雲朵軟墊裡，挑一本喜歡的繪本，一起讀故事。</span></figcaption>
         </figure>
-        <figure>
+        <figure class="reveal">
           <img src="images/sensory-table.webp" alt="木頭遊戲桌上的動力沙、黃色黏土與木頭壓印章" width="1373" height="1145" loading="lazy">
           <figcaption><strong>🖐️ 感官遊戲桌</strong><span>動力沙、黏土和木頭印章，讓小手盡情捏、壓、挖。</span></figcaption>
         </figure>
-        <figure>
+        <figure class="reveal">
           <img src="images/blocks-corner.webp" alt="木頭遊戲桌上用大顆積木搭成的火箭與滑道" width="1447" height="1087" loading="lazy">
           <figcaption><strong>🧱 積木建構角</strong><span>大顆積木和軌道，一起蓋出想像中的城市與火箭。</span></figcaption>
         </figure>
-        <figure>
+        <figure class="reveal">
           <img src="images/play-shelves.webp" alt="米色軟墊地板與擺放木頭教具的開放式矮櫃" width="1448" height="1086" loading="lazy">
           <figcaption><strong>🍼 安心爬爬區</strong><span>大片軟墊加上開放式教具櫃，寶寶可以放心爬、慢慢玩。</span></figcaption>
         </figure>
@@ -436,18 +531,18 @@ body{padding-bottom:84px}
   <!-- 服務 -->
   <section id="services" style="padding-top:0">
     <div class="wrap">
-      <div class="sec-head center">
+      <div class="reveal sec-head center">
         <span class="kicker">☕ 入村方式</span>
         <h2>這次想來村莊做什麼呢？</h2>
       </div>
-      <div class="reasons">
+      <div class="reasons reveal">
         <span class="reason">👋 認識新朋友</span>
         <span class="reason">🫖 有點喘息時間</span>
         <span class="reason">🧩 和孩子好好共玩</span>
         <span class="reason">💬 教養資訊的諮詢</span>
       </div>
       <div class="services">
-        <article class="service">
+        <article class="service reveal">
           <h3>🌿 一般入村</h3>
           <p class="price">NT$300<small>1 大 1 小</small></p>
           <ul>
@@ -457,7 +552,7 @@ body{padding-bottom:84px}
           </ul>
           <a class="btn" href="../">預約一般入村</a>
         </article>
-        <article class="service">
+        <article class="service reveal">
           <h3>🎨 才藝課程</h3>
           <p class="price">依課程公告</p>
           <ul>
@@ -474,11 +569,11 @@ body{padding-bottom:84px}
   <!-- 造訪資訊 -->
   <section id="visit" style="padding-top:0">
     <div class="wrap">
-      <div class="sec-head center">
+      <div class="reveal sec-head center">
         <span class="kicker">📍 造訪資訊</span>
         <h2>歡迎來村莊坐坐</h2>
       </div>
-      <div class="visit">
+      <div class="visit reveal">
         <dl class="info">
           <div><dt>公休日</dt><dd>每週三、週日固定公休，其他時間不定期店休，記得先預約喲</dd></div>
           <div><dt>開放時段</dt><dd>依預約系統公告，額滿或課程時段無法預約</dd></div>
